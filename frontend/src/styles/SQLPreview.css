@@ -1,0 +1,86 @@
+
+.sql-preview {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.sql-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.sql-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.sql-title svg {
+    color: #93b4ff;
+}
+
+.sql-title h3 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.copy-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.copy-button:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+}
+
+.sql-code {
+    padding: 1.25rem;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+}
+
+.sql-code pre {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #93c5fd;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.sql-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.85rem;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+    .sql-preview {
+        padding: 1rem;
+    }
+
+    .sql-code pre {
+        font-size: 0.8rem;
+    }
+}
