@@ -1,10 +1,6 @@
-
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function generateSQL(question) {
-
-     console.log("API URL:", `${API_URL}/api/query/`);
-
     const response = await fetch(`${API_URL}/api/query/`, {
         method: "POST",
         headers: {
@@ -13,11 +9,17 @@ export async function generateSQL(question) {
         body: JSON.stringify({ question }),
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error(data.detail || "Something went wrong.");
+    if (response.status === 429) {
+        throw new Error(
+            "Too many requests. Please wait a minute and try again."
+        );
     }
 
-    return data;
+    if (!response.ok) {
+        throw new Error(
+            "Unable to process your request. Please try again."
+        );
+    }
+
+    return await response.json();
 }

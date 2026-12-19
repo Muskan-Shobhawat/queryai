@@ -1,7 +1,8 @@
 
 import logging
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
+from app.limiter import limiter
 from pydantic import BaseModel, Field
 
 from app.services.llm_service import generate_sql
@@ -27,19 +28,20 @@ class QueryRequest(BaseModel):
 
 
 @router.post("/")
-def generate_query(request: QueryRequest):
+@limiter.limit("5/minute")
+def generate_query(request: Request, payload: QueryRequest):
 
     try:
 
         # Step 1: Generate structured AI response
-        ai_response = generate_sql(request.question)
+        ai_response = generate_sql(payload.question)
 
         # Step 2: Check whether the request is allowed
         if not ai_response["allowed"]:
 
             return {
                 "success": False,
-                "question": request.question,
+                "question": payload.question,
                 "generated_sql": None,
                 "error": ai_response["reason"] or
                          "This request is not permitted."
@@ -53,7 +55,7 @@ def generate_query(request: QueryRequest):
 
             return {
                 "success": False,
-                "question": request.question,
+                "question": payload.question,
                 "generated_sql": None,
                 "error": "Unable to generate a valid SQL query."
             }
@@ -63,7 +65,7 @@ def generate_query(request: QueryRequest):
 
         # Step 6: Return the final response
         return {
-            "question": request.question,
+            "question": payload.question,
             "generated_sql": sql_query,
             **result
         }
