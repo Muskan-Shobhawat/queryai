@@ -221,6 +221,156 @@ These safeguards provide defense in depth for the demonstration environment and 
     ├── .gitignore
     └── README.md
 
+## Local Installation and Setup
+
+### Prerequisites
+
+- Python 3.12+
+- Node.js 20.9+
+- PostgreSQL
+- Git
+- Groq API key or OpenAI API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Muskan-Shobhawat/queryai.git
+cd queryai
+```
+
+### 2. Database Setup
+
+Create a PostgreSQL database named `ecommerce`.
+
+```bash
+createdb ecommerce
+```
+
+Import the sample database schema and data:
+
+```bash
+psql -d ecommerce -f database/setup.sql
+```
+
+Configure a restricted database user using the instructions in
+`database/permissions.sql`.
+
+The application must connect using a read-only database role.
+
+### 3. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+```bash
+python3 -m venv venv
+```
+
+Activate the virtual environment:
+
+macOS / Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file using `.env.example` as a reference.
+
+```env
+READ_DATABASE_URL=postgresql+psycopg2://text_to_sql_reader:PASSWORD@localhost:5432/ecommerce
+
+LLM_PROVIDER=groq
+LLM_MODEL=openai/gpt-oss-120b
+
+GROQ_API_KEY=your_groq_api_key
+OPENAI_API_KEY=your_openai_api_key
+
+ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+```
+
+Only the API key for the selected LLM provider is required.
+
+Start the FastAPI development server:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend: http://localhost:8000
+
+Swagger documentation: http://localhost:8000/docs
+
+### 4. Frontend Setup
+
+Open a new terminal and navigate to the frontend directory.
+
+```bash
+cd frontend
+npm ci
+```
+
+Create a `.env` file using `.env.example` as a reference.
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+Frontend: http://localhost:3000
+
+### 5. LLM Provider Configuration
+
+QueryAI supports multiple LLM providers through environment-based configuration.
+
+| Provider | LLM_PROVIDER | LLM_MODEL |
+|---|---|---|
+| Groq | groq | openai/gpt-oss-120b |
+| OpenAI | openai | A supported structured-output model |
+
+Groq is the default provider for the deployed demonstration.
+
+To switch providers, update the environment variables and restart the backend.
+
+### 6. Production Frontend Build
+
+```bash
+cd frontend
+npm run build
+```
+
+The static production build is generated inside the `out` directory.
+
+### Environment Security
+
+- Never commit `.env` files or API keys.
+- Use restricted database credentials.
+- Configure CORS with trusted frontend origins.
+- Keep sensitive configuration on the backend.
+- Use fictional or non-sensitive data for public demonstrations.
+
+
 ## Cloud Deployment
 
 | Component | Hosting Platform |
