@@ -10,6 +10,20 @@ The application enables users to interact with structured data without requiring
 
 > The application is hosted on free-tier cloud infrastructure. The initial request may take longer due to server cold starts.
 
+## Application Screenshots
+
+### User Interface
+
+![QueryAI Homepage](docs/screenshots/homepage.png)
+
+### Natural Language to SQL Generation
+
+![SQL Generation and Query Results](docs/screenshots/query-results.png)
+
+### Security and Query Validation
+
+![Unauthorized Query Rejection](docs/screenshots/security-validation.png)
+
 ## Key Features
 
 - Natural language to SQL generation using Large Language Models.
